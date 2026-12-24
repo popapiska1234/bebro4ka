@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "spinback",
-  "version": "${version}",
-  "name": "Spinback",
-  "description": "Mouse 4 camera spin and return attack.",
+  "id": "smoothturn",
+  "version": "1.0.0",
+  "name": "SmoothTurn",
+  "description": "Smooth Mouse 4 camera turn and return, followed by attack.",
   "environment": "client",
-  "entrypoints": { "client": ["local.spinback.SpinbackClient"] },
-  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*" }
+  "entrypoints": { "client": ["dev.smoothturn.client.SmoothTurnClient"] },
+  "mixins": [{ "config": "smoothturn.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
 }
