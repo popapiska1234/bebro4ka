@@ -1,24 +1,23 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
-    id 'maven-publish'
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
 }
-version = project.mod_version
-group = project.maven_group
-base { archivesName = project.archives_base_name }
+version = '1.0.0'
+group = 'dev.smoothturn'
+base { archivesName = 'SmoothTurn' }
+repositories { mavenCentral(); maven { url = 'https://maven.fabricmc.net/' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.19.5'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.166.2+26.3'
+}
 loom {
     splitEnvironmentSourceSets()
     mods {
-        spinback {
+        smoothturn {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
     }
 }
-repositories { mavenCentral() }
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 tasks.withType(JavaCompile).configureEach { options.release = 25 }
-java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25; withSourcesJar() }
