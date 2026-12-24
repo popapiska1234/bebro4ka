@@ -24,6 +24,7 @@ public final class SmoothTurnClient implements ClientModInitializer {
     private static long animationStart;
     private static float startYaw, startPitch;
     private static boolean active;
+    private static boolean returnReady;
 
     @Override public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -33,11 +34,13 @@ public final class SmoothTurnClient implements ClientModInitializer {
                     startPitch = client.player.getXRot();
                     animationStart = System.nanoTime();
                     client.player.setYRot(startYaw + 180.0f);
+                    returnReady = false;
                     active = true;
                 }
             }
-            if (active && System.nanoTime() - animationStart >= ANIMATION_NS) {
+            if (active && returnReady) {
                 active = false;
+                returnReady = false;
                 if (client.player != null) {
                     boolean wasSprinting = client.player.isSprinting();
                     if (!wasSprinting) {
@@ -64,6 +67,11 @@ public final class SmoothTurnClient implements ClientModInitializer {
     public static void applyCameraAnimation(Camera camera, CameraRotationInvoker invoker) {
         if (!active) return;
         float t = Math.min(1.0f, (System.nanoTime() - animationStart) / (float) ANIMATION_NS);
+        if (t >= 1.0f) {
+            invoker.smoothturn$setRotation(startYaw, startPitch);
+            returnReady = true;
+            return;
+        }
         float phase = t < 0.5f ? smooth(t * 2.0f) : 1.0f - smooth((t - 0.5f) * 2.0f);
         invoker.smoothturn$setRotation(startYaw + 180.0f * phase, startPitch);
     }
