@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "spinback",
+  "version": "${version}",
+  "name": "Spinback",
+  "description": "Mouse 4 camera spin and return attack.",
+  "environment": "client",
+  "entrypoints": { "client": ["local.spinback.SpinbackClient"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*" }
+}
