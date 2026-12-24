@@ -1,4 +1,4 @@
-name: Build Fabric mod
+name: Build SmoothTurn
 on:
   push:
     branches: [main]
@@ -16,10 +16,11 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.0'
-      - name: Build mod
-        run: gradle build --no-daemon
+          gradle-version: '9.6.0'
+      - run: gradle --no-daemon clean build
       - uses: actions/upload-artifact@v4
         with:
-          name: spinback-fabric-26.3
+          name: SmoothTurn-1.0.0
           path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
