@@ -55,7 +55,7 @@ public final class SmoothTurnClient implements ClientModInitializer {
                     }
                     client.player.setYRot(startYaw);
                     client.player.setXRot(startPitch);
-                    client.player.sendPosition();
+                    ((LocalPlayerPacketInvoker) client.player).smoothturn$sendPosition();
                 }
             }
         });
