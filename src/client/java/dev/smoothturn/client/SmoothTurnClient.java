@@ -31,6 +31,7 @@ public final class SmoothTurnClient implements ClientModInitializer {
                     startYaw = client.player.getYRot();
                     startPitch = client.player.getXRot();
                     animationStart = System.nanoTime();
+                    client.player.setYRot(startYaw + 180.0f);
                     returnReady = false;
                     active = true;
                 }
@@ -39,7 +40,9 @@ public final class SmoothTurnClient implements ClientModInitializer {
                 active = false;
                 returnReady = false;
                 if (client.player != null) {
-                    // One ordinary vanilla attack after the camera has visibly returned.
+                    // Restore local look first; the flipped rotation was already sent by vanilla movement sync.
+                    client.player.setYRot(startYaw);
+                    client.player.setXRot(startPitch);
                     ((MinecraftAttackInvoker) client).smoothturn$startAttack();
                 }
             }
