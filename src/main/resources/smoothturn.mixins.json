@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.smoothturn.client.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["CameraMixin", "CameraRotationInvoker", "MinecraftAttackInvoker"],
+  "client": ["CameraMixin", "CameraRotationInvoker", "MinecraftAttackInvoker", "LocalPlayerPacketInvoker"],
   "injectors": { "defaultRequire": 1 }
 }
