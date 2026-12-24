@@ -33,7 +33,7 @@ public final class SmoothTurnClient implements ClientModInitializer {
             }
             if (active && System.nanoTime() - animationStart >= ANIMATION_NS) {
                 active = false;
-                if (client.player != null) client.doAttack();
+                if (client.player != null) ((MinecraftAttackInvoker) client).smoothturn$startAttack();
             }
         });
     }
