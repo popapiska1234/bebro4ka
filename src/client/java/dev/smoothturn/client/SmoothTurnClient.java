@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Camera;
+import dev.smoothturn.client.mixin.CameraRotationInvoker;
+import dev.smoothturn.client.mixin.MinecraftAttackInvoker;
 import net.minecraft.resources.Identifier;
 
 public final class SmoothTurnClient implements ClientModInitializer {
