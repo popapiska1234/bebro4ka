@@ -9,6 +9,7 @@ import net.minecraft.client.Camera;
 import dev.smoothturn.client.mixin.CameraRotationInvoker;
 import dev.smoothturn.client.mixin.MinecraftAttackInvoker;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 
 public final class SmoothTurnClient implements ClientModInitializer {
     private static final long ANIMATION_NS = 50_000_000L;
@@ -37,9 +38,23 @@ public final class SmoothTurnClient implements ClientModInitializer {
             if (active && System.nanoTime() - animationStart >= ANIMATION_NS) {
                 active = false;
                 if (client.player != null) {
+                    boolean wasSprinting = client.player.isSprinting();
+                    if (!wasSprinting) {
+                        client.player.setSprinting(true);
+                        client.player.connection.send(new ServerboundPlayerCommandPacket(
+                                client.player, ServerboundPlayerCommandPacket.Action.START_SPRINTING));
+                    }
+                    // Send the flipped rotation before the attack packet so the server uses it for KB.
+                    client.player.sendPosition();
                     ((MinecraftAttackInvoker) client).smoothturn$startAttack();
+                    if (!wasSprinting) {
+                        client.player.setSprinting(false);
+                        client.player.connection.send(new ServerboundPlayerCommandPacket(
+                                client.player, ServerboundPlayerCommandPacket.Action.STOP_SPRINTING));
+                    }
                     client.player.setYRot(startYaw);
                     client.player.setXRot(startPitch);
+                    client.player.sendPosition();
                 }
             }
         });
