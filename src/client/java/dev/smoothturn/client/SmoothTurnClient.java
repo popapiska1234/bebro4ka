@@ -8,6 +8,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Camera;
 import dev.smoothturn.client.mixin.CameraRotationInvoker;
 import dev.smoothturn.client.mixin.MinecraftAttackInvoker;
+import dev.smoothturn.client.mixin.LocalPlayerPacketInvoker;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 
@@ -45,7 +46,7 @@ public final class SmoothTurnClient implements ClientModInitializer {
                                 client.player, ServerboundPlayerCommandPacket.Action.START_SPRINTING));
                     }
                     // Send the flipped rotation before the attack packet so the server uses it for KB.
-                    client.player.sendPosition();
+                    ((LocalPlayerPacketInvoker) client.player).smoothturn$sendPosition();
                     ((MinecraftAttackInvoker) client).smoothturn$startAttack();
                     if (!wasSprinting) {
                         client.player.setSprinting(false);
