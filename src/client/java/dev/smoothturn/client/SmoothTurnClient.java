@@ -30,12 +30,17 @@ public final class SmoothTurnClient implements ClientModInitializer {
                     startYaw = client.player.getYRot();
                     startPitch = client.player.getXRot();
                     animationStart = System.nanoTime();
+                    client.player.setYRot(startYaw + 180.0f);
                     active = true;
                 }
             }
             if (active && System.nanoTime() - animationStart >= ANIMATION_NS) {
                 active = false;
-                if (client.player != null) ((MinecraftAttackInvoker) client).smoothturn$startAttack();
+                if (client.player != null) {
+                    ((MinecraftAttackInvoker) client).smoothturn$startAttack();
+                    client.player.setYRot(startYaw);
+                    client.player.setXRot(startPitch);
+                }
             }
         });
     }
