@@ -33,7 +33,6 @@ public final class SmoothTurnClient implements ClientModInitializer {
                     startYaw = client.player.getYRot();
                     startPitch = client.player.getXRot();
                     animationStart = System.nanoTime();
-                    client.player.setYRot(startYaw + 180.0f);
                     returnReady = false;
                     active = true;
                 }
@@ -48,8 +47,12 @@ public final class SmoothTurnClient implements ClientModInitializer {
                         client.player.connection.send(new ServerboundPlayerCommandPacket(
                                 client.player, ServerboundPlayerCommandPacket.Action.START_SPRINTING));
                     }
-                    // Send the flipped rotation before the attack packet so the server uses it for KB.
+                    // Send the displacement yaw first, but keep the local view aimed at the target.
+                    client.player.setYRot(startYaw + 180.0f);
+                    client.player.setXRot(startPitch);
                     ((LocalPlayerPacketInvoker) client.player).smoothturn$sendPosition();
+                    client.player.setYRot(startYaw);
+                    client.player.setXRot(startPitch);
                     ((MinecraftAttackInvoker) client).smoothturn$startAttack();
                     if (!wasSprinting) {
                         client.player.setSprinting(false);
