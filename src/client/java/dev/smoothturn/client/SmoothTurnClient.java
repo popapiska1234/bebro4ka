@@ -8,9 +8,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Camera;
 import dev.smoothturn.client.mixin.CameraRotationInvoker;
 import dev.smoothturn.client.mixin.MinecraftAttackInvoker;
-import dev.smoothturn.client.mixin.LocalPlayerPacketInvoker;
 import net.minecraft.resources.Identifier;
-import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 
 public final class SmoothTurnClient implements ClientModInitializer {
     private static final long ANIMATION_NS = 50_000_000L;
@@ -41,27 +39,8 @@ public final class SmoothTurnClient implements ClientModInitializer {
                 active = false;
                 returnReady = false;
                 if (client.player != null) {
-                    boolean wasSprinting = client.player.isSprinting();
-                    if (!wasSprinting) {
-                        client.player.setSprinting(true);
-                        client.player.connection.send(new ServerboundPlayerCommandPacket(
-                                client.player, ServerboundPlayerCommandPacket.Action.START_SPRINTING));
-                    }
-                    // Send the displacement yaw first, but keep the local view aimed at the target.
-                    client.player.setYRot(startYaw + 180.0f);
-                    client.player.setXRot(startPitch);
-                    ((LocalPlayerPacketInvoker) client.player).smoothturn$sendPosition();
-                    client.player.setYRot(startYaw);
-                    client.player.setXRot(startPitch);
+                    // One ordinary vanilla attack after the camera has visibly returned.
                     ((MinecraftAttackInvoker) client).smoothturn$startAttack();
-                    if (!wasSprinting) {
-                        client.player.setSprinting(false);
-                        client.player.connection.send(new ServerboundPlayerCommandPacket(
-                                client.player, ServerboundPlayerCommandPacket.Action.STOP_SPRINTING));
-                    }
-                    client.player.setYRot(startYaw);
-                    client.player.setXRot(startPitch);
-                    ((LocalPlayerPacketInvoker) client.player).smoothturn$sendPosition();
                 }
             }
         });
